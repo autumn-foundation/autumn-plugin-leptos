@@ -18,17 +18,19 @@ Leptos (wasm) islands for Autumn 0.11 apps, served through the
 | `tests/e2e.rs` | The demo in Chromium with real htmx. |
 | `tests/fixtures/` | Fake glue modules and the test probe. |
 | `examples/leptos_demo.rs` | Demo app (`ssr` feature). |
-| `examples/islands-app/` | Demo wasm crate (own workspace) and `build.sh`. |
+| `examples/islands-app/` | Demo wasm crate (own workspace). `xtask/src/repo/bundle.rs` builds it. |
 | `examples/islands/` | Committed demo bundle and `SOURCE.sha256`. |
 
 ## Commands
 
-- Lint: `cargo fmt --all && cargo clippy --workspace --all-targets --all-features -- -D warnings`
-- Tests: `cargo test --workspace --all-features`
-- Browser tests: `cargo test --all-features --test browser --test e2e -- --ignored --test-threads=1`
-- Coverage: `cargo llvm-cov --workspace --all-features --all-targets --summary-only` (keep ≥ 85%)
-- Rebuild the demo bundle: `examples/islands-app/build.sh` (commit the output)
-- Check the bundle: `examples/islands-app/build.sh --check`
+CI runs each gate through `cargo xtask <task>` (`xtask/src/repo.rs`). `cargo xtask list` shows the commands. `cargo xtask ci` runs all CI tasks in order. A new CI step is a task plus one `run: cargo xtask <task>` line. Do not put logic in the YAML.
+
+- Lint: `cargo fmt --all && cargo xtask clippy`
+- Tests: `cargo xtask test`
+- Browser tests: `cargo xtask browser`
+- Coverage: `cargo xtask coverage` (keep ≥ 85%)
+- Rebuild the demo bundle: `cargo xtask bundle-setup && cargo xtask bundle` (commit the output)
+- Check the bundle: `cargo xtask bundle-check`
 
 ## Rules
 

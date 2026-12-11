@@ -1,5 +1,5 @@
 [workspace]
-members = [".", "client"]
+members = [".", "client", "xtask"]
 # The example wasm crate builds only for `wasm32-unknown-unknown`. It is
 # its own workspace root.
 exclude = ["examples/islands-app"]

@@ -8,7 +8,7 @@
 //! htmx adds and removes, and a panic button.
 //!
 //! The wasm bundle (`examples/islands/`) is the committed output of
-//! `examples/islands-app/build.sh`. You need no wasm toolchain to run the
+//! `cargo xtask bundle`. You need no wasm toolchain to run the
 //! demo. The server renders the counter from the same component file as
 //! the bundle (`ssr` feature).
 
