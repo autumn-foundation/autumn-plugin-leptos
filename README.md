@@ -106,8 +106,8 @@ wasm-bindgen --target web --no-typescript --out-dir static/islands \
 
 The output is a glue module (`islands.js`) and a wasm module
 (`islands_bg.wasm`). Keep both in one bundle.
-[`examples/islands-app/build.sh`](examples/islands-app/build.sh) is a
-complete script.
+`cargo xtask bundle` ([`xtask/src/repo/bundle.rs`](xtask/src/repo/bundle.rs))
+is a complete build.
 
 ### 3. Install the plugin and render islands
 
@@ -328,16 +328,18 @@ Open <http://127.0.0.1:3000>. The demo has a counter with an SSR fallback
 and a props update, a clock that htmx adds and removes, and a panic
 button. The repository contains the bundle in `examples/islands/`. You do
 not need a wasm toolchain to run the demo. Rebuild the bundle with
-`examples/islands-app/build.sh`.
+`cargo xtask bundle-setup && cargo xtask bundle`.
 
 ## Development
 
 ```sh
-cargo test --workspace --all-features
-cargo test --all-features --test browser --test e2e -- --ignored --test-threads=1
-cargo llvm-cov --workspace --all-features --all-targets --summary-only
-examples/islands-app/build.sh          # rebuild the demo bundle
-examples/islands-app/build.sh --check  # is the bundle fresh?
+cargo xtask test           # workspace tests, all and default features
+cargo xtask browser        # Chromium tests
+cargo xtask coverage
+cargo xtask bundle-setup   # demo toolchain and wasm-bindgen-cli, one time
+cargo xtask bundle         # rebuild the demo bundle
+cargo xtask bundle-check   # is the bundle fresh?
+cargo xtask ci             # each CI gate, in order
 ```
 
 The browser tests need Chrome or Chromium on `PATH`, or the binary path in

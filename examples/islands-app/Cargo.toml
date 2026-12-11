@@ -1,5 +1,5 @@
 # The demo islands: real Leptos components, built to wasm. Build with
-# `./build.sh`. It writes `../islands/`.
+# `cargo xtask bundle`. It writes `../islands/`.
 [package]
 name = "leptos-demo-islands"
 version = "0.0.0"
@@ -16,7 +16,8 @@ crate-type = ["cdylib"]
 autumn-plugin-leptos-client = { path = "../../client" }
 leptos = { version = "0.8", features = ["csr"] }
 serde = { version = "1", features = ["derive"] }
-# Keep equal to the `wasm-bindgen-cli` version in `build.sh`.
+# Keep equal to the `wasm-bindgen-cli` version in `xtask/src/repo/bundle.rs`
+# and `xtask/src/repo.rs` (`bundle-setup`).
 wasm-bindgen = "=0.2.129"
 
 [profile.release]

@@ -91,7 +91,7 @@ Question: "How can this plugin fail its users?" Each answer gives a control.
 | A re-scan mounts one island two times. | One record for each element (`WeakMap`). |
 | Props inject HTML or script. | Props go only in an attribute. Maud escapes it. Rust `serde` reads them into a typed struct. The loader uses no `innerHTML` and no `eval`. |
 | The CSP blocks wasm. | The CSP helpers and `WasmCspLoader` add `'wasm-unsafe-eval'` only. The fallbacks stay when the CSP blocks wasm. `WasmCspLoader` refuses nonce mode, because a changed policy gets no nonces. |
-| The glue and the committed demo bundle drift from their source. | `build.sh` writes a hash of the sources. CI checks it, builds the bundle and runs the browser tests with the new bundle. Byte equality is not possible: cargo puts the checkout path in symbol hashes. |
+| The glue and the committed demo bundle drift from their source. | `cargo xtask bundle` writes a hash of the sources. CI checks it, builds the bundle and runs the browser tests with the new bundle. Byte equality is not possible: cargo puts the checkout path in symbol hashes. |
 | A browser or a proxy changes the wasm bytes. | The loader fetches the `.wasm` with its SRI hash. The glue gets SRI through `modulepreload`. |
 | A browser keeps old bytes after an upgrade. | Hashed URLs from `PluginAssets`. |
 | The glue and the wasm come from different builds. | `leptos_bundle` pairs `x.js` with `x_bg.wasm` from one bundle. The demo build pins `wasm-bindgen-cli` to the lockfile version. |
@@ -241,7 +241,7 @@ Leptos API, and tests with docs and CI. The fixes:
   during calls. Fixed sleeps became sentinels. The browser tests use
   `WasmCspLoader`. The client tests check the signal value.
 - **CI and docs.** CI lints the wasm crates on `wasm32`. The bundle hash
-  includes `build.sh` and the root `Cargo.toml`. The README setup is
+  includes the bundle builder and the root `Cargo.toml`. The README setup is
   complete. ASD-STE100 rewrites.
 
 Not changed, with the reason:
